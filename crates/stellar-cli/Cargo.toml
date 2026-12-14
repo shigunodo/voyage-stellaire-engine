@@ -1,0 +1,14 @@
+[package]
+name = "stellar-cli"
+description = "Native CLI for stellar-core: running models and comparing with MESA"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+
+[[bin]]
+name = "stellar"
+path = "src/main.rs"
+
+[dependencies]
+stellar-core = { path = "../stellar-core" }
+serde_json = "1"

@@ -1,0 +1,28 @@
+! Settings for getting through the helium flash (read last by flash.sh when restarting from a photo just before the flash).
+! Same solver settings as MESA's test_suite/1M_pre_ms_to_wd (inlist_to_end_core_he_burn):
+! with gold tolerances and the dedt form, Δt fell below its lower limit right after the peak of the main flash and the run stopped.
+! Convection criterion is Ledoux (with the composition gradient; alpha_semiconvection is the default 0): for population II 0.8 M☉, when the convective zone of the main flash
+! approached the edge of the He core, the Schwarzschild criterion produced a spurious convective layer 0.0002 M☉ thick at the H/He boundary and the run failed.
+! Where the composition is uniform (inside the convective zone of the flash) it is the same as Schwarzschild.
+&star_job
+   history_columns_file = 'history_flash.list'
+/
+&eos
+/
+&kap
+/
+&controls
+   energy_eqn_option = 'eps_grav'
+   use_gold_tolerances = .false.
+   use_gold2_tolerances = .true.
+   convergence_ignore_equL_residuals = .true.
+   varcontrol_target = 1d-3
+   delta_lgL_He_limit = 0.01d0
+   use_Ledoux_criterion = .true.
+   history_interval = 1
+   profile_interval = 25
+   max_num_profile_models = 10000
+   photo_interval = 200
+   stop_at_phase_TP_AGB = .false.
+   ! max_age is set by flash.sh (just before the flash + 3 Myr)
+/

@@ -1,0 +1,628 @@
+{
+  "dtype": "f32",
+  "logT": {
+    "min": 5.0,
+    "n": 461,
+    "step": 0.01
+  },
+  "note": "rates.bin holds log10(raw rate) for each reaction, each as long as the logT grid. The actual rate is raw * Ye^ye_exp * rho^rho_exp (same as MESA rates_support)",
+  "reactions": [
+    {
+      "Q_MeV": 6.93569675,
+      "Qneu_MeV": 0.2668,
+      "inputs": [
+        [
+          3,
+          "h1"
+        ]
+      ],
+      "name": "rpp_to_he3",
+      "ok": 1,
+      "outputs": [
+        [
+          1,
+          "he3"
+        ]
+      ],
+      "rho_exp": 1,
+      "ye_exp": 0
+    },
+    {
+      "Q_MeV": 6.93569675,
+      "Qneu_MeV": 1.445,
+      "inputs": [
+        [
+          3,
+          "h1"
+        ]
+      ],
+      "name": "rpep_to_he3",
+      "ok": 1,
+      "outputs": [
+        [
+          1,
+          "he3"
+        ]
+      ],
+      "rho_exp": 2,
+      "ye_exp": 1
+    },
+    {
+      "Q_MeV": 12.85957285,
+      "Qneu_MeV": 0.0,
+      "inputs": [
+        [
+          2,
+          "he3"
+        ]
+      ],
+      "name": "r_he3_he3_to_h1_h1_he4",
+      "ok": 1,
+      "outputs": [
+        [
+          2,
+          "h1"
+        ],
+        [
+          1,
+          "he4"
+        ]
+      ],
+      "rho_exp": 1,
+      "ye_exp": 0
+    },
+    {
+      "Q_MeV": 19.7952696,
+      "Qneu_MeV": 0.8,
+      "inputs": [
+        [
+          1,
+          "he3"
+        ],
+        [
+          1,
+          "he4"
+        ],
+        [
+          1,
+          "h1"
+        ]
+      ],
+      "name": "r34_pp2",
+      "ok": 1,
+      "outputs": [
+        [
+          2,
+          "he4"
+        ]
+      ],
+      "rho_exp": 1,
+      "ye_exp": 0
+    },
+    {
+      "Q_MeV": 19.7952696,
+      "Qneu_MeV": 6.735,
+      "inputs": [
+        [
+          1,
+          "he3"
+        ],
+        [
+          1,
+          "he4"
+        ],
+        [
+          1,
+          "h1"
+        ]
+      ],
+      "name": "r34_pp3",
+      "ok": 1,
+      "outputs": [
+        [
+          2,
+          "he4"
+        ]
+      ],
+      "rho_exp": 1,
+      "ye_exp": 0
+    },
+    {
+      "Q_MeV": 19.7952696,
+      "Qneu_MeV": 9.628,
+      "inputs": [
+        [
+          1,
+          "h1"
+        ],
+        [
+          1,
+          "he3"
+        ]
+      ],
+      "name": "r_h1_he3_wk_he4",
+      "ok": 1,
+      "outputs": [
+        [
+          1,
+          "he4"
+        ]
+      ],
+      "rho_exp": 1,
+      "ye_exp": 0
+    },
+    {
+      "Q_MeV": 11.71452396,
+      "Qneu_MeV": 0.706,
+      "inputs": [
+        [
+          1,
+          "c12"
+        ],
+        [
+          1,
+          "h1"
+        ],
+        [
+          1,
+          "h1"
+        ]
+      ],
+      "name": "rc12_to_n14",
+      "ok": 1,
+      "outputs": [
+        [
+          1,
+          "n14"
+        ]
+      ],
+      "rho_exp": 1,
+      "ye_exp": 0
+    },
+    {
+      "Q_MeV": 15.01644239,
+      "Qneu_MeV": 0.9964,
+      "inputs": [
+        [
+          1,
+          "n14"
+        ],
+        [
+          2,
+          "h1"
+        ]
+      ],
+      "name": "rn14_to_c12",
+      "ok": 1,
+      "outputs": [
+        [
+          1,
+          "he4"
+        ],
+        [
+          1,
+          "c12"
+        ]
+      ],
+      "rho_exp": 1,
+      "ye_exp": 0
+    },
+    {
+      "Q_MeV": 22.17835945,
+      "Qneu_MeV": 0.9964,
+      "inputs": [
+        [
+          1,
+          "n14"
+        ],
+        [
+          2,
+          "h1"
+        ]
+      ],
+      "name": "rn14_to_o16",
+      "ok": 1,
+      "outputs": [
+        [
+          1,
+          "o16"
+        ]
+      ],
+      "rho_exp": 1,
+      "ye_exp": 0
+    },
+    {
+      "Q_MeV": 4.55260689999999,
+      "Qneu_MeV": 1.013221,
+      "inputs": [
+        [
+          1,
+          "o16"
+        ],
+        [
+          1,
+          "h1"
+        ],
+        [
+          1,
+          "h1"
+        ]
+      ],
+      "name": "ro16_to_n14",
+      "ok": 1,
+      "outputs": [
+        [
+          1,
+          "he4"
+        ],
+        [
+          1,
+          "n14"
+        ]
+      ],
+      "rho_exp": 1,
+      "ye_exp": 0
+    },
+    {
+      "Q_MeV": 7.27474695,
+      "Qneu_MeV": 0.0,
+      "inputs": [
+        [
+          3,
+          "he4"
+        ]
+      ],
+      "name": "r_he4_he4_he4_to_c12",
+      "ok": 1,
+      "outputs": [
+        [
+          1,
+          "c12"
+        ]
+      ],
+      "rho_exp": 2,
+      "ye_exp": 0
+    },
+    {
+      "Q_MeV": 7.16191706,
+      "Qneu_MeV": 0.0,
+      "inputs": [
+        [
+          1,
+          "c12"
+        ],
+        [
+          1,
+          "he4"
+        ]
+      ],
+      "name": "r_c12_ag_o16",
+      "ok": 1,
+      "outputs": [
+        [
+          1,
+          "o16"
+        ]
+      ],
+      "rho_exp": 1,
+      "ye_exp": 0
+    },
+    {
+      "Q_MeV": 7.16191706,
+      "Qneu_MeV": 0.0,
+      "inputs": [
+        [
+          1,
+          "c12"
+        ],
+        [
+          1,
+          "he4"
+        ]
+      ],
+      "name": "rc12ap_to_o16",
+      "ok": 1,
+      "outputs": [
+        [
+          1,
+          "o16"
+        ]
+      ],
+      "rho_exp": 1,
+      "ye_exp": 0
+    },
+    {
+      "Q_MeV": 13.5426,
+      "Qneu_MeV": 0.0,
+      "inputs": [],
+      "name": "rn14ag_lite",
+      "ok": 1,
+      "outputs": [
+        [
+          1,
+          "ne20"
+        ]
+      ],
+      "rho_exp": 1,
+      "ye_exp": 0
+    },
+    {
+      "Q_MeV": 4.72984554999999,
+      "Qneu_MeV": 0.0,
+      "inputs": [
+        [
+          1,
+          "o16"
+        ],
+        [
+          1,
+          "he4"
+        ]
+      ],
+      "name": "r_o16_ag_ne20",
+      "ok": 1,
+      "outputs": [
+        [
+          1,
+          "ne20"
+        ]
+      ],
+      "rho_exp": 1,
+      "ye_exp": 0
+    },
+    {
+      "Q_MeV": 4.72984554999999,
+      "Qneu_MeV": 0.0,
+      "inputs": [
+        [
+          1,
+          "o16"
+        ],
+        [
+          1,
+          "he4"
+        ]
+      ],
+      "name": "ro16ap_to_ne20",
+      "ok": 1,
+      "outputs": [
+        [
+          1,
+          "ne20"
+        ]
+      ],
+      "rho_exp": 1,
+      "ye_exp": 0
+    },
+    {
+      "Q_MeV": 9.31655134000001,
+      "Qneu_MeV": 0.0,
+      "inputs": [
+        [
+          1,
+          "ne20"
+        ],
+        [
+          1,
+          "he4"
+        ]
+      ],
+      "name": "r_ne20_ag_mg24",
+      "ok": 1,
+      "outputs": [
+        [
+          1,
+          "mg24"
+        ]
+      ],
+      "rho_exp": 1,
+      "ye_exp": 0
+    },
+    {
+      "Q_MeV": 9.31655134000001,
+      "Qneu_MeV": 0.0,
+      "inputs": [
+        [
+          1,
+          "ne20"
+        ],
+        [
+          1,
+          "he4"
+        ]
+      ],
+      "name": "rne20ap_to_mg24",
+      "ok": 1,
+      "outputs": [
+        [
+          1,
+          "mg24"
+        ]
+      ],
+      "rho_exp": 1,
+      "ye_exp": 0
+    },
+    {
+      "Q_MeV": 0.0,
+      "Qneu_MeV": 0.0,
+      "inputs": [],
+      "name": "rbe7ec_li7_aux",
+      "ok": 1,
+      "outputs": [],
+      "rho_exp": 1,
+      "ye_exp": 1
+    },
+    {
+      "Q_MeV": 0.0,
+      "Qneu_MeV": 0.0,
+      "inputs": [],
+      "name": "rbe7pg_b8_aux",
+      "ok": 1,
+      "outputs": [],
+      "rho_exp": 1,
+      "ye_exp": 0
+    },
+    {
+      "Q_MeV": 0.0,
+      "Qneu_MeV": 0.0,
+      "inputs": [],
+      "name": "rn14pg_aux",
+      "ok": 1,
+      "outputs": [],
+      "rho_exp": 1,
+      "ye_exp": 0
+    },
+    {
+      "Q_MeV": 0.0,
+      "Qneu_MeV": 0.0,
+      "inputs": [],
+      "name": "rn15pg_aux",
+      "ok": 1,
+      "outputs": [],
+      "rho_exp": 1,
+      "ye_exp": 0
+    },
+    {
+      "Q_MeV": 0.0,
+      "Qneu_MeV": 0.0,
+      "inputs": [],
+      "name": "rn15pa_aux",
+      "ok": 1,
+      "outputs": [],
+      "rho_exp": 1,
+      "ye_exp": 0
+    },
+    {
+      "Q_MeV": 0.0,
+      "Qneu_MeV": 0.0,
+      "inputs": [],
+      "name": "ro16ap_aux",
+      "ok": 1,
+      "outputs": [],
+      "rho_exp": 1,
+      "ye_exp": 0
+    },
+    {
+      "Q_MeV": 0.0,
+      "Qneu_MeV": 0.0,
+      "inputs": [],
+      "name": "rf19pg_aux",
+      "ok": 1,
+      "outputs": [],
+      "rho_exp": 1,
+      "ye_exp": 0
+    },
+    {
+      "Q_MeV": 0.0,
+      "Qneu_MeV": 0.0,
+      "inputs": [],
+      "name": "rf19pa_aux",
+      "ok": 1,
+      "outputs": [],
+      "rho_exp": 1,
+      "ye_exp": 0
+    },
+    {
+      "Q_MeV": 0.0,
+      "Qneu_MeV": 0.0,
+      "inputs": [],
+      "name": "rne20ap_aux",
+      "ok": 1,
+      "outputs": [],
+      "rho_exp": 1,
+      "ye_exp": 0
+    },
+    {
+      "Q_MeV": 0.0,
+      "Qneu_MeV": 0.0,
+      "inputs": [],
+      "name": "rna23pg_aux",
+      "ok": 1,
+      "outputs": [],
+      "rho_exp": 1,
+      "ye_exp": 0
+    },
+    {
+      "Q_MeV": 0.0,
+      "Qneu_MeV": 0.0,
+      "inputs": [],
+      "name": "rna23pa_aux",
+      "ok": 1,
+      "outputs": [],
+      "rho_exp": 1,
+      "ye_exp": 0
+    },
+    {
+      "Q_MeV": 0.0,
+      "Qneu_MeV": 0.0,
+      "inputs": [],
+      "name": "rc12ap_aux",
+      "ok": 1,
+      "outputs": [],
+      "rho_exp": 1,
+      "ye_exp": 0
+    },
+    {
+      "Q_MeV": 0.0,
+      "Qneu_MeV": 0.0,
+      "inputs": [],
+      "name": "ro16gp_aux",
+      "ok": 1,
+      "outputs": [],
+      "rho_exp": 0,
+      "ye_exp": 0
+    },
+    {
+      "Q_MeV": 4.61701566,
+      "Qneu_MeV": 0.0,
+      "inputs": [
+        [
+          2,
+          "c12"
+        ]
+      ],
+      "name": "r1212",
+      "ok": 1,
+      "outputs": [
+        [
+          1,
+          "he4"
+        ],
+        [
+          1,
+          "ne20"
+        ]
+      ],
+      "rho_exp": 1,
+      "ye_exp": 0
+    },
+    {
+      "Q_MeV": 6.77164994000001,
+      "Qneu_MeV": 0.0,
+      "inputs": [
+        [
+          1,
+          "c12"
+        ],
+        [
+          1,
+          "o16"
+        ]
+      ],
+      "name": "r1216_to_mg24",
+      "ok": 1,
+      "outputs": [
+        [
+          1,
+          "he4"
+        ],
+        [
+          1,
+          "mg24"
+        ]
+      ],
+      "rho_exp": 1,
+      "ye_exp": 0
+    }
+  ]
+}

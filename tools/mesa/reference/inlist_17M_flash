@@ -1,0 +1,36 @@
+! 1.7 M☉: pre-MS → RGB → helium flash → until the flame reaches the center and a central convective core forms (flash_full.sh). Overshoot on the H-burning core (same as --ov of the engine, which is used for 1.2 M☉ and above).
+! To see how the height of the flash peak changes with the He core mass.
+! Solver settings are those of inlist_flash from the start (same as MESA's test_suite/1M_pre_ms_to_wd). Winds as in 1M_late (same as MIST).
+&star_job
+   history_columns_file = 'history_flash.list'
+/
+&eos
+/
+&kap
+/
+&controls
+   initial_mass = 1.7
+   ! stop where the flame reaches the center (central triple-α heating > 100 erg/g/s). The rest (until a central convective core forms) is computed by flash_full.sh after a restart
+   stop_at_phase_ZACHeB = .true.
+   overshoot_scheme(1) = 'exponential'
+   overshoot_zone_type(1) = 'burn_H'
+   overshoot_zone_loc(1) = 'core'
+   overshoot_bdy_loc(1) = 'top'
+   overshoot_f(1) = 0.016
+   overshoot_f0(1) = 0.008
+   cool_wind_RGB_scheme = 'Reimers'
+   cool_wind_AGB_scheme = 'Blocker'
+   RGB_to_AGB_wind_switch = 1d-4
+   Reimers_scaling_factor = 0.1d0
+   Blocker_scaling_factor = 0.2d0
+   hot_wind_scheme = 'Dutch'
+   Dutch_scaling_factor = 1.0d0
+   energy_eqn_option = 'eps_grav'
+   use_gold_tolerances = .false.
+   use_gold2_tolerances = .true.
+   convergence_ignore_equL_residuals = .true.
+   varcontrol_target = 1d-3
+   delta_lgL_He_limit = 0.01d0
+   profile_interval = 100
+   photo_interval = 200
+/

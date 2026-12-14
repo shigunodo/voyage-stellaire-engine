@@ -1,0 +1,12 @@
+! 1 M☉: pre-MS → end of the main sequence (central hydrogen < 1e-4). No overshoot.
+&star_job
+/
+&eos
+/
+&kap
+/
+&controls
+   initial_mass = 1.0
+   xa_central_lower_limit_species(1) = 'h1'
+   xa_central_lower_limit(1) = 1d-4
+/

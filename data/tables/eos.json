@@ -1,0 +1,46 @@
+{
+  "X": [
+    0.0,
+    0.1,
+    0.2,
+    0.3,
+    0.4,
+    0.5,
+    0.6,
+    0.7,
+    0.8
+  ],
+  "Z": 0.014,
+  "Zm": [
+    0.1,
+    0.3,
+    0.6,
+    1.0
+  ],
+  "dtype": "f32",
+  "fields": [
+    "lnPgas",
+    "dlnPgas_dlnRho",
+    "dlnPgas_dlnT",
+    "lnEgas",
+    "dlnEgas_dlnRho",
+    "dlnEgas_dlnT",
+    "lnfree_e",
+    "eta"
+  ],
+  "logQ": {
+    "min": -10.0,
+    "n": 156,
+    "step": 0.1
+  },
+  "logT": {
+    "min": 3.0,
+    "n": 151,
+    "step": 0.04
+  },
+  "order": [
+    "X",
+    "logQ",
+    "logT"
+  ]
+}

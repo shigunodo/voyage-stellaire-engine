@@ -1,0 +1,19 @@
+! 5 M☉: pre-MS → end of the main sequence. Exponential overshoot on the convective core (f=0.016, f0=0.008).
+&star_job
+/
+&eos
+/
+&kap
+/
+&controls
+   initial_mass = 5.0
+   xa_central_lower_limit_species(1) = 'h1'
+   xa_central_lower_limit(1) = 1d-4
+
+   overshoot_scheme(1) = 'exponential'
+   overshoot_zone_type(1) = 'burn_H'
+   overshoot_zone_loc(1) = 'core'
+   overshoot_bdy_loc(1) = 'top'
+   overshoot_f(1) = 0.016
+   overshoot_f0(1) = 0.008
+/

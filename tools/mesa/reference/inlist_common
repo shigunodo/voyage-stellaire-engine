@@ -1,0 +1,32 @@
+! Common settings of the reference runs, to align the physical assumptions with stellar-core.
+! Composition as in stellar-core: X = 0.75 - 2.5 Z (Z=0.014 → X=0.715, Y=0.271).
+! The nuclear network is MESA's default basic.net (the same 8 species as stellar-core).
+
+&star_job
+   create_pre_main_sequence_model = .true.
+   pgstar_flag = .false.
+   profile_columns_file = 'profile_columns.list'
+/
+
+&eos
+/
+
+&kap
+   Zbase = 0.014
+/
+
+&controls
+   initial_z = 0.014
+   initial_y = 0.271
+
+   mixing_length_alpha = 2.0
+
+   energy_eqn_option = 'dedt'
+   use_gold_tolerances = .true.
+
+   history_interval = 1
+   profile_interval = 20
+   max_num_profile_models = 1000
+   write_profiles_flag = .true.
+   terminal_interval = 50
+/

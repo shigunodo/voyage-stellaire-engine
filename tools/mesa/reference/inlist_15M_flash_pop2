@@ -1,0 +1,40 @@
+! 1.5 M☉, population II (flash_full.sh 15M_flash_pop2 0.0001): pre-MS → RGB → helium flash → until the flame reaches the center and a central convective core forms (flash_full.sh). Overshoot on the H-burning core (same as --ov of the engine, which is used for 1.2 M☉ and above).
+! To see how the height of the flash peak changes with the He core mass.
+! Solver settings are those of inlist_flash from the start (same as MESA's test_suite/1M_pre_ms_to_wd). Winds as in 08M_late_pop2 (same as MIST; Reimers η = 0.3).
+&star_job
+   history_columns_file = 'history_flash.list'
+/
+&eos
+/
+&kap
+/
+&controls
+   initial_mass = 1.5
+   ! stop where the flame reaches the center (central triple-α heating > 100 erg/g/s). The rest (until a central convective core forms) is computed by flash_full.sh after a restart
+   stop_at_phase_ZACHeB = .true.
+   overshoot_scheme(1) = 'exponential'
+   overshoot_zone_type(1) = 'burn_H'
+   overshoot_zone_loc(1) = 'core'
+   overshoot_bdy_loc(1) = 'top'
+   overshoot_f(1) = 0.016
+   overshoot_f0(1) = 0.008
+   cool_wind_RGB_scheme = 'Reimers'
+   cool_wind_AGB_scheme = 'Blocker'
+   RGB_to_AGB_wind_switch = 1d-4
+   Reimers_scaling_factor = 0.3d0   ! default for population II (same as 08M_late_pop2)
+   Blocker_scaling_factor = 0.2d0
+   hot_wind_scheme = 'Dutch'
+   Dutch_scaling_factor = 1.0d0
+   energy_eqn_option = 'eps_grav'
+   use_gold_tolerances = .false.
+   use_gold2_tolerances = .true.
+   convergence_ignore_equL_residuals = .true.
+   varcontrol_target = 1d-3
+   delta_lgL_He_limit = 0.01d0
+   ! convection criterion is Ledoux (same as inlist_flash): with Schwarzschild, as for 0.8 M☉, a spurious thin convective layer formed at the edge of the He core
+   ! (H/He boundary) after the main flash and the run failed. This star ignites off center (at 11 % of the He core), so Ledoux causes no trouble.
+   ! (1.6 M☉ ignites just outside the center (0.001 M☉) and failed during the main flash with both Ledoux and Schwarzschild.)
+   use_Ledoux_criterion = .true.
+   profile_interval = 100
+   photo_interval = 200
+/

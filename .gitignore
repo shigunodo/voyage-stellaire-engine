@@ -1,0 +1,11 @@
+/target
+/crates/stellar-wasm/pkg/
+__pycache__/
+# outputs of computations (the microphysics tables data/tables and data/tables_z0001 are tracked)
+/data/*
+!/data/tables/
+!/data/tables_z0001/
+# links to MESA and the MESA SDK made by tools/mesa/setup.sh
+/external/
+*.log
+.DS_Store

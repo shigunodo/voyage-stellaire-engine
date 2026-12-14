@@ -1,0 +1,19 @@
+! 0.8 M☉ (population II; Z = 0.0001 given as the argument of run.sh; Reimers η = 0.3): pre-MS → RGB → helium flash → HB → first thermal pulse on the AGB. No overshoot.
+&star_job
+/
+&eos
+/
+&kap
+/
+&controls
+   initial_mass = 0.8
+   stop_at_phase_TP_AGB = .true.
+   ! mass loss (same as MIST: Reimers on the RGB (default η=0.3 for population II), Blöcker η=0.2 on the AGB, Dutch when hot)
+   cool_wind_RGB_scheme = 'Reimers'
+   cool_wind_AGB_scheme = 'Blocker'
+   RGB_to_AGB_wind_switch = 1d-4
+   Reimers_scaling_factor = 0.3d0
+   Blocker_scaling_factor = 0.2d0
+   hot_wind_scheme = 'Dutch'
+   Dutch_scaling_factor = 1.0d0
+/

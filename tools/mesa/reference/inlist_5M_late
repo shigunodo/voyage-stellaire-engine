@@ -1,0 +1,25 @@
+! 5 M☉: pre-MS → He burning → first thermal pulse on the AGB. Exponential overshoot on the convective core.
+&star_job
+/
+&eos
+/
+&kap
+/
+&controls
+   initial_mass = 5.0
+   stop_at_phase_TP_AGB = .true.
+   ! mass loss (same as MIST: Reimers η=0.1 on the RGB, Blöcker η=0.2 on the AGB, Dutch when hot)
+   cool_wind_RGB_scheme = 'Reimers'
+   cool_wind_AGB_scheme = 'Blocker'
+   RGB_to_AGB_wind_switch = 1d-4
+   Reimers_scaling_factor = 0.1d0
+   Blocker_scaling_factor = 0.2d0
+   hot_wind_scheme = 'Dutch'
+   Dutch_scaling_factor = 1.0d0
+   overshoot_scheme(1) = 'exponential'
+   overshoot_zone_type(1) = 'burn_H'
+   overshoot_zone_loc(1) = 'core'
+   overshoot_bdy_loc(1) = 'top'
+   overshoot_f(1) = 0.016
+   overshoot_f0(1) = 0.008
+/

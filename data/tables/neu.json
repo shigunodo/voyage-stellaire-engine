@@ -1,0 +1,36 @@
+{
+  "abar": [
+    4.0,
+    13.7143
+  ],
+  "dtype": "f32",
+  "fields": [
+    "log10_eps_nu_plus_floor",
+    "dlog10_dlnT",
+    "dlog10_dlnRho"
+  ],
+  "floor": 1e-10,
+  "layers": [
+    "he4",
+    "co"
+  ],
+  "logRho": {
+    "min": -2.0,
+    "n": 121,
+    "step": 0.1
+  },
+  "logT": {
+    "min": 7.0,
+    "n": 66,
+    "step": 0.04
+  },
+  "order": [
+    "layer",
+    "logRho",
+    "logT"
+  ],
+  "zbar": [
+    2.0,
+    6.8571
+  ]
+}
